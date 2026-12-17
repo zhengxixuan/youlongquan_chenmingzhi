@@ -113,16 +113,15 @@
         <div class="relative aspect-video w-full overflow-hidden bg-[#151816]">
           <div id="playerTransformWrap" class="h-full w-full transition-transform duration-300">
             <iframe
-              id="ytEmbedIframe"
+              id="videoEmbedIframe"
               class="h-full w-full"
-              width="560"
-              height="315"
-              src="https://www.youtube.com/embed/dJ22CR6yu9U?si=ouIbAOj6BTFc5LpM&start=20&end=64"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
+              src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV11nmRzPE8w&p=1&t=20&high_quality=1&danmaku=0&autoplay=0"
+              title="Bilibili video player"
+              scrolling="no"
+              border="0"
+              frameborder="no"
+              framespacing="0"
+              allowfullscreen="true"
             ></iframe>
           </div>
         </div>
@@ -154,23 +153,27 @@
             </div>
           </div>
 
-          <!-- Second Row: Fine Tune + Speed Hint + Direct YouTube Link -->
+          <!-- Second Row: Fine Tune + Global Offset + Direct Bilibili Link -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE8DA] pt-2.5 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[#4F5953]">起点微调：</span>
+              <span class="text-[#4F5953]">本式微调：</span>
               <button id="btnStartMinus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">-1s</button>
               <button id="btnStartPlus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">+1s</button>
-              <span class="ml-2 text-[#6A736D]">慢放倍速可在播放器右下角「⚙️ 播放速度」切换</span>
+              <span class="ml-2 text-[#4F5953]">全局偏移：</span>
+              <button id="btnGlobalMinus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">-1s</button>
+              <span id="globalOffsetText" class="min-w-[32px] text-center font-mono text-[#3D6B5E]">0s</span>
+              <button id="btnGlobalPlus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">+1s</button>
+              <span class="ml-1 text-[#6A736D]">（倍速在播放器右下角切换）</span>
             </div>
 
             <a
-              id="btnOpenYoutube"
-              href="https://www.youtube.com/watch?v=dJ22CR6yu9U&t=20s"
+              id="btnOpenExternal"
+              href="https://www.bilibili.com/video/BV11nmRzPE8w/?t=20"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 font-medium text-[#3D6B5E] underline underline-offset-4 hover:text-[#284940]"
             >
-              在 YouTube 精准打开本式 ↗
+              在 B站精准打开本式 ↗
             </a>
           </div>
         </div>
@@ -248,8 +251,7 @@
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-[#1F2421] px-4 py-2 text-xs font-medium text-[#FCF9F2] opacity-0 shadow-lg transition-all duration-300"></div>
 
   <script>
-    const VIDEO_ID = "dJ22CR6yu9U";
-    const EMBED_SI = "ouIbAOj6BTFc5LpM";
+    const BILI_BVID = "BV11nmRzPE8w";
 
     // Complete 60 postures with timestamps visually verified from Chen Mingzhi's video (dJ22CR6yu9U, 13:49)
     // Detailed breakdowns included for Segment 1 (Postures 1-20); Segments 2 & 3 ready for playback & Phase 3 enrichment.
@@ -526,20 +528,20 @@
       3: "第三段 · 道家内炼与气息收放"
     };
 
-    const STORAGE_KEY = "taiyi_chenmingzhi_v1";
+    const STORAGE_KEY = "taiyi_chenmingzhi_bili_v1";
 
     const state = {
       activeId: 1,
       loopEnabled: false,
       mirrorEnabled: false,
-      playbackRate: 1,
       segFilter: "all",
       onlyFocus: false,
       searchQuery: "",
       masteredIds: new Set(),
       focusIds: new Set(),
       notes: {},
-      startOffsets: {}
+      startOffsets: {},
+      globalOffset: 0
     };
 
     let loopMonitorTimer = null;
@@ -556,9 +558,9 @@
     }
 
     function getEffectiveRange(posture) {
-      const offset = state.startOffsets[posture.id] || 0;
+      const offset = (state.startOffsets[posture.id] || 0) + (state.globalOffset || 0);
       const start = Math.max(0, posture.start + offset);
-      const end = Math.max(start + 2, posture.end);
+      const end = Math.max(start + 2, posture.end + (state.globalOffset || 0));
       return { start, end };
     }
 
@@ -571,6 +573,7 @@
         if (Array.isArray(parsed.focusIds)) state.focusIds = new Set(parsed.focusIds);
         if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
         if (parsed.startOffsets && typeof parsed.startOffsets === "object") state.startOffsets = parsed.startOffsets;
+        if (typeof parsed.globalOffset === "number") state.globalOffset = parsed.globalOffset;
       } catch (err) {
         // Ignore storage errors
       }
@@ -584,7 +587,8 @@
             masteredIds: Array.from(state.masteredIds),
             focusIds: Array.from(state.focusIds),
             notes: state.notes,
-            startOffsets: state.startOffsets
+            startOffsets: state.startOffsets,
+            globalOffset: state.globalOffset
           })
         );
       } catch (err) {
@@ -612,17 +616,16 @@
       }
     }
 
-    function buildEmbedUrl(start, end, autoPlay) {
-      const base = `https://www.youtube.com/embed/${VIDEO_ID}?si=${EMBED_SI}&start=${start}&end=${end}`;
-      return autoPlay ? `${base}&autoplay=1` : base;
+    function buildEmbedUrl(start, autoPlay) {
+      return `https://player.bilibili.com/player.html?isOutside=true&bvid=${BILI_BVID}&p=1&t=${start}&high_quality=1&danmaku=0&autoplay=${autoPlay ? 1 : 0}`;
     }
 
     function seekToActivePosture(autoPlay = true) {
       const posture = getActivePosture();
-      const { start, end } = getEffectiveRange(posture);
-      const iframe = document.getElementById("ytEmbedIframe");
+      const { start } = getEffectiveRange(posture);
+      const iframe = document.getElementById("videoEmbedIframe");
       if (iframe) {
-        iframe.src = buildEmbedUrl(start, end, autoPlay);
+        iframe.src = buildEmbedUrl(start, autoPlay);
       }
       scheduleLoopIfEnabled();
     }
@@ -638,9 +641,9 @@
           clearLoopTimer();
           return;
         }
-        const iframe = document.getElementById("ytEmbedIframe");
+        const iframe = document.getElementById("videoEmbedIframe");
         if (iframe) {
-          iframe.src = buildEmbedUrl(start, end, true);
+          iframe.src = buildEmbedUrl(start, true);
         }
       }, intervalMs);
     }
@@ -654,7 +657,9 @@
       document.getElementById("activeTitle").textContent = p.name;
       document.getElementById("activeSegmentBadge").textContent = `第${["一", "二", "三"][p.seg - 1]}段`;
       document.getElementById("activeTimeRange").textContent = `${formatTime(start)} – ${formatTime(end)}`;
-      document.getElementById("btnOpenYoutube").href = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${start}s`;
+      document.getElementById("btnOpenExternal").href = `https://www.bilibili.com/video/${BILI_BVID}/?t=${start}`;
+      const gOff = state.globalOffset || 0;
+      document.getElementById("globalOffsetText").textContent = gOff > 0 ? `+${gOff}s` : `${gOff}s`;
 
       // Mirror state
       document.getElementById("playerTransformWrap").classList.toggle("mirror-active", state.mirrorEnabled);
@@ -907,6 +912,22 @@
       showToast("本式起始点已延后 1 秒");
     });
 
+    document.getElementById("btnGlobalMinus").addEventListener("click", () => {
+      state.globalOffset = (state.globalOffset || 0) - 1;
+      saveState();
+      renderAll();
+      seekToActivePosture(true);
+      showToast(`全局时间偏移：${state.globalOffset} 秒`);
+    });
+
+    document.getElementById("btnGlobalPlus").addEventListener("click", () => {
+      state.globalOffset = (state.globalOffset || 0) + 1;
+      saveState();
+      renderAll();
+      seekToActivePosture(true);
+      showToast(`全局时间偏移：${state.globalOffset > 0 ? "+" : ""}${state.globalOffset} 秒`);
+    });
+
     document.getElementById("btnToggleMaster").addEventListener("click", () => {
       const p = getActivePosture();
       if (state.masteredIds.has(p.id)) {
@@ -959,7 +980,7 @@
     document.getElementById("btnCopyTimestamps").addEventListener("click", () => {
       const lines = POSTURES.map((p) => {
         const { start, end } = getEffectiveRange(p);
-        return `${String(p.id).padStart(2, "0")} ${p.name}  ${formatTime(start)}–${formatTime(end)}  https://www.youtube.com/watch?v=${VIDEO_ID}&t=${start}s`;
+        return `${String(p.id).padStart(2, "0")} ${p.name}  ${formatTime(start)}–${formatTime(end)}  https://www.bilibili.com/video/${BILI_BVID}/?t=${start}`;
       });
       const text = `太乙游龙拳（陈茗芝版）60式精准时间轴：\n` + lines.join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
