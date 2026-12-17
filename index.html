@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>太乙游龙拳 · 陈茗芝真人视频直达跟练卡（60式）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --paper: #F7F3EA;
+      --paper-card: #FCF9F2;
+      --ink: #1F2421;
+      --ink-soft: #4F5953;
+      --celadon: #3D6B5E;
+      --celadon-light: #E8F0ED;
+      --cinnabar: #A93F35;
+      --cinnabar-light: #F9EAE8;
+      --border-warm: #E3DAC9;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    .font-serif-cn {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+    }
+
+    .seal-badge {
+      background-color: var(--cinnabar);
+      color: #FFFDF9;
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.35);
+    }
+
+    .paper-card {
+      background-color: var(--paper-card);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 8px 24px -14px rgba(31, 36, 33, 0.14);
+    }
+
+    .mirror-active {
+      transform: scaleX(-1);
+    }
+
+    /* Custom subtle scrollbar for the 60-posture sidebar */
+    .scroll-thin::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scroll-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: #D7CCB8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-900 selection:text-amber-50">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#E3DAC9] bg-[#F7F3EA]/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="seal-badge flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif-cn text-base font-bold tracking-widest">
+          游龙
+        </div>
+        <div>
+          <h1 class="font-serif-cn text-lg font-bold tracking-wide text-[#1F2421] sm:text-xl">
+            太乙游龙拳 · 陈茗芝真人视频跟练卡
+          </h1>
+          <p class="text-xs text-[#4F5953]">
+            全 60 式精准时间戳直达 · 单式自动重播 · 镜像跟练 · 全 60 式完整解析
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 rounded-full border border-[#E3DAC9] bg-[#FCF9F2] px-3 py-1.5 text-xs">
+          <span class="text-[#4F5953]">已掌握</span>
+          <span id="progressCount" class="font-bold text-[#3D6B5E]">0 / 60</span>
+          <div class="h-1.5 w-16 overflow-hidden rounded-full bg-[#E3DAC9]">
+            <div id="progressBar" class="h-full rounded-full bg-[#3D6B5E] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="btnCopyTimestamps" type="button" class="rounded-lg border border-[#3D6B5E] bg-white px-3 py-1.5 text-xs font-medium text-[#3D6B5E] transition hover:bg-[#E8F0ED]">
+          复制 60 式时间轴
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-12">
+    <!-- Left Column: Video Player + Active Posture Card -->
+    <section class="flex flex-col gap-4 lg:col-span-8">
+      <!-- Video Player Card -->
+      <div class="paper-card overflow-hidden rounded-2xl">
+        <!-- Player Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE2D3] bg-[#F7F3EA]/70 px-4 py-2.5">
+          <div class="flex items-center gap-2">
+            <span id="activeSeal" class="seal-badge rounded px-2 py-0.5 font-serif-cn text-xs font-bold tracking-wider">第 01 式</span>
+            <h2 id="activeTitle" class="font-serif-cn text-lg font-bold text-[#1F2421]">卧龙伸筋</h2>
+            <span id="activeSegmentBadge" class="rounded-full bg-[#E8F0ED] px-2.5 py-0.5 text-[11px] font-medium text-[#3D6B5E]">第一段</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="activeTimeRange" class="rounded-md bg-[#F9EAE8] px-2 py-0.5 font-mono font-semibold text-[#A93F35]">00:20 – 01:04</span>
+            <span id="mirrorIndicator" class="hidden rounded-md bg-[#3D6B5E] px-2 py-0.5 text-[11px] font-medium text-white">镜像已开</span>
+          </div>
+        </div>
+
+        <!-- 16:9 Video Container -->
+        <div class="relative aspect-video w-full overflow-hidden bg-[#151816]">
+          <div id="playerTransformWrap" class="h-full w-full transition-transform duration-300">
+            <iframe
+              id="ytEmbedIframe"
+              class="h-full w-full"
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/dJ22CR6yu9U?si=ouIbAOj6BTFc5LpM&start=20&end=64"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Practice Controls Toolbar -->
+        <div class="flex flex-col gap-2.5 border-t border-[#EAE2D3] bg-[#FCF9F2] p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Transport -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnPrev" type="button" class="rounded-lg border border-[#D7CCB8] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1F2421] transition hover:bg-[#EFE8DA]">
+                ← 上一式
+              </button>
+              <button id="btnReplay" type="button" class="rounded-lg bg-[#3D6B5E] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#31574C]">
+                ↻ 重播本式
+              </button>
+              <button id="btnNext" type="button" class="rounded-lg border border-[#D7CCB8] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1F2421] transition hover:bg-[#EFE8DA]">
+                下一式 →
+              </button>
+            </div>
+
+            <!-- Loop & Mirror -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnLoop" type="button" class="rounded-lg px-3 py-1.5 text-xs font-medium transition">
+                🔁 定时自动重播：关
+              </button>
+              <button id="btnMirror" type="button" class="rounded-lg px-3 py-1.5 text-xs font-medium transition">
+                🪞 镜像翻转
+              </button>
+            </div>
+          </div>
+
+          <!-- Second Row: Fine Tune + Speed Hint + Direct YouTube Link -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE8DA] pt-2.5 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[#4F5953]">起点微调：</span>
+              <button id="btnStartMinus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">-1s</button>
+              <button id="btnStartPlus" type="button" class="rounded-md border border-[#D7CCB8] bg-white px-2 py-0.5 text-[#1F2421] hover:bg-[#EFE8DA]">+1s</button>
+              <span class="ml-2 text-[#6A736D]">慢放倍速可在播放器右下角「⚙️ 播放速度」切换</span>
+            </div>
+
+            <a
+              id="btnOpenYoutube"
+              href="https://www.youtube.com/watch?v=dJ22CR6yu9U&t=20s"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-[#3D6B5E] underline underline-offset-4 hover:text-[#284940]"
+            >
+              在 YouTube 精准打开本式 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Posture Analysis & Notes Card -->
+      <div class="paper-card rounded-2xl p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE2D3] pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="cardHeading" class="font-serif-cn text-xl font-bold text-[#1F2421]">第 01 式 · 卧龙伸筋</h3>
+              <span id="detailReadyBadge" class="rounded-full bg-[#E8F0ED] px-2.5 py-0.5 text-[11px] font-medium text-[#3D6B5E]">完整详解</span>
+            </div>
+            <p id="cardRhyme" class="mt-1 font-serif-cn text-xs text-[#4F5953]">「卧龙初醒展腰身，无极开步拉经筋。」</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnToggleFocus" type="button" class="rounded-full border px-3 py-1 text-xs font-medium transition">
+              ☆ 重点攻克
+            </button>
+            <button id="btnToggleMaster" type="button" class="rounded-full px-3.5 py-1 text-xs font-medium transition">
+              打卡掌握
+            </button>
+          </div>
+        </div>
+
+        <!-- Analysis Content -->
+        <div id="cardAnalysisBody" class="space-y-4"></div>
+
+        <!-- Personal Practice Note -->
+        <div class="mt-5 border-t border-[#EAE2D3] pt-4">
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="personalNote" class="text-xs font-semibold text-[#1F2421]">我的练功笔记（自动保存）</label>
+            <span id="noteStatus" class="text-[11px] text-[#6A736D]">可记录本式卡点、重心体会或衔接提醒</span>
+          </div>
+          <textarea
+            id="personalNote"
+            rows="2"
+            placeholder="例如：转身时注意右脚先扣脚，再移重心，避免膝盖受力..."
+            class="w-full rounded-xl border border-[#D7CCB8] bg-white px-3 py-2 text-xs leading-relaxed text-[#1F2421] outline-none focus:border-[#3D6B5E]"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: 60-Posture Interactive Timeline Catalog -->
+    <aside class="paper-card flex flex-col overflow-hidden rounded-2xl lg:col-span-4 lg:max-h-[calc(100vh-110px)] lg:sticky lg:top-[84px]">
+      <div class="border-b border-[#EAE2D3] bg-[#F7F3EA]/70 p-3.5">
+        <div class="mb-2.5 flex items-center justify-between gap-2">
+          <h2 class="font-serif-cn text-base font-bold text-[#1F2421]">60 式精准时间轴目录</h2>
+          <span class="text-[11px] text-[#4F5953]">点击即跳播</span>
+        </div>
+
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="搜索招式名或序号（如 12、海底捞月）"
+          class="mb-2.5 w-full rounded-lg border border-[#D7CCB8] bg-white px-3 py-1.5 text-xs text-[#1F2421] outline-none focus:border-[#3D6B5E]"
+        />
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-seg="all" class="seg-btn rounded-full px-2.5 py-1 text-[11px] font-medium transition">全部 60</button>
+          <button type="button" data-seg="1" class="seg-btn rounded-full px-2.5 py-1 text-[11px] font-medium transition">一段 1–20</button>
+          <button type="button" data-seg="2" class="seg-btn rounded-full px-2.5 py-1 text-[11px] font-medium transition">二段 21–40</button>
+          <button type="button" data-seg="3" class="seg-btn rounded-full px-2.5 py-1 text-[11px] font-medium transition">三段 41–60</button>
+          <button id="btnFilterFocus" type="button" class="rounded-full border px-2.5 py-1 text-[11px] font-medium transition">★ 重点</button>
+        </div>
+      </div>
+
+      <!-- Scrollable List -->
+      <div id="postureList" class="scroll-thin flex-1 divide-y divide-[#EFE8DA] overflow-y-auto"></div>
+    </aside>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-[#1F2421] px-4 py-2 text-xs font-medium text-[#FCF9F2] opacity-0 shadow-lg transition-all duration-300"></div>
+
+  <script>
+    const VIDEO_ID = "dJ22CR6yu9U";
+    const EMBED_SI = "ouIbAOj6BTFc5LpM";
+
+    // Complete 60 postures with timestamps visually verified from Chen Mingzhi's video (dJ22CR6yu9U, 13:49)
+    // Detailed breakdowns included for Segment 1 (Postures 1-20); Segments 2 & 3 ready for playback & Phase 3 enrichment.
+    const POSTURES = [
+      // === 第一段（1–20式）：完整动作解析 ===
+      {
+        id: 1, seg: 1, name: "卧龙伸筋", start: 20, end: 64,
+        rhyme: "卧龙初醒展腰身，无极开步拉经筋。",
+        steps: [
+          "先做“三调”（调心、调身、调息），由两脚自然并立的无极步缓转为太极步开立。",
+          "两臂左右平举舒展，身体微作左右旋转，如刚睡醒的龙松动拉伸全身经络。",
+          "沉胯成马步环抱，抱气至外丹田并内引；继而蹬腿成弓步，头向前上方微顶，带动脊柱节节拉伸直达尾闾。",
+          "在肢体松弛状态下用内劲暗暗拉至极点，随即放松回弹。"
+        ],
+        breathing: "初学保持自然呼吸；熟练后随起势展开缓吸气，环抱下沉与松弹时缓呼气，意念似有若无。",
+        mistakes: "切忌起式直接阔步站立；拉伸不可用肌肉明劲硬拽，避免含胸驼背，以“虚领顶劲”引动脊柱拉伸。"
+      },
+      {
+        id: 2, seg: 1, name: "道袖双舒", start: 65, end: 83,
+        rhyme: "道袖双舒臂横开，腰轴领动抱圆来。",
+        steps: [
+          "下盘稳固、两膝微屈，以腰胯为轴心柔和转动。",
+          "由腰力带动双臂如道袍宽袖般向两侧舒展横开，顺势画弧抱圆。",
+          "沉肩坠肘、腋下留虚，动作圆活连贯，顺势衔接下一式。"
+        ],
+        breathing: "遵循“起吸落呼、开吸合呼”，随双臂舒展吸气，气沉丹田时呼气。",
+        mistakes: "避免只甩手臂不动腰胯；不要耸肩夹腋，始终保持立身中正。"
+      },
+      {
+        id: 3, seg: 1, name: "无量天尊", start: 84, end: 94,
+        rhyme: "无量天尊掌合胸，凝神定志守丹中。",
+        steps: [
+          "收敛外展之势，重心居中，两膝自然微屈。",
+          "双掌轻柔合于胸前并略作上举聚气，呈道家礼敬之姿。",
+          "目光平视柔和，神意内敛，周身松静中正。"
+        ],
+        breathing: "呼吸自然顺畅，合掌聚气时心静气沉、意守丹田，切忌憋气。",
+        mistakes: "不要耸肩架肘或双手用力紧压，保持松而不懈。"
+      },
+      {
+        id: 4, seg: 1, name: "白猿献果", start: 95, end: 133,
+        rhyme: "白猿献果肘画圆，重心移步双掌传。",
+        steps: [
+          "双肘带动双臂柔和画圆，重心随之平稳过渡，步法虚实分明。",
+          "双手顺势向前上方柔和托出、插掌献果，动作轻灵协调。",
+          "收合蓄势时下盘稳固，支撑腿微屈不晃动。"
+        ],
+        breathing: "展开引手时吸气，前送托掌与收合时缓缓呼气。",
+        mistakes: "初学不必深究发力，先把肘带手的圆弧路线走顺，注意重心转换平稳、不耸肩。"
+      },
+      {
+        id: 5, seg: 1, name: "金鸡斗蟒", start: 134, end: 143,
+        rhyme: "金鸡斗蟒腕缠丝，开合相随腰胯持。",
+        steps: [
+          "以腰胯微转引动上肢，手腕配合柔和旋转，体会缠丝走化之意。",
+          "上肢前后左右协调舒展，配合下肢虚实提落，姿态灵动舒展。",
+          "定势时身形舒展挺拔，眼神随主手方向。"
+        ],
+        breathing: "随开合节奏自然配合，开吸合呼，保持气息连贯不僵。",
+        mistakes: "避免手腕僵硬死板或上下肢脱节，应以肩催肘、肘催手。"
+      },
+      {
+        id: 6, seg: 1, name: "送鸟上林", start: 144, end: 153,
+        rhyme: "送鸟上林轻上托，屈膝稳步莫蹉跎。",
+        steps: [
+          "支撑腿稳固微屈，顺势提膝展腿，重心保持在中轴线上。",
+          "双手如托送飞鸟般由下向上柔和舒展托举，肩背充分拉开。",
+          "动作轻盈舒展，落脚轻灵稳健。"
+        ],
+        breathing: "上托提腿时吸气，舒展定势或落步时缓呼气。",
+        mistakes: "支撑腿不要完全锁死，膝盖微屈以保护关节并稳定平衡；忌身体上下剧烈起伏。"
+      },
+      {
+        id: 7, seg: 1, name: "蜻蜓点水", start: 154, end: 163,
+        rhyme: "蜻蜓点水步轻灵，虚实分明重心平。",
+        steps: [
+          "由单腿独立过渡，用虚步轻点地面，动作如蜻蜓点水般轻巧敏捷。",
+          "双臂随身法开合协调呼应，保持上身舒展不前倾。",
+          "重心平稳过渡，收放自如。"
+        ],
+        breathing: "提身吸气，点步舒展时呼气，呼吸轻柔匀细。",
+        mistakes: "切忌落脚砸地或重心偏移失衡，可用“虚步过渡法”先稳住支撑腿再轻落脚。"
+      },
+      {
+        id: 8, seg: 1, name: "黄龙兴浪", start: 164, end: 178,
+        rhyme: "黄龙兴浪势如波，气沉丹田意气和。",
+        steps: [
+          "提膝蓄势，双手在胸前合抱聚劲，稳住下盘平衡。",
+          "随即落步开立，腰胯带动双臂如游龙翻浪般起伏推进。",
+          "动作舒缓绵长，末尾气沉丹田，为中段招式蓄劲。"
+        ],
+        breathing: "提膝蓄势吸气，落步推展、气沉丹田时深长呼气。",
+        mistakes: "避免动作仓促发飘，单腿蓄势时支撑脚抓地稳固，落步后沉肩垂肘。"
+      },
+      {
+        id: 9, seg: 1, name: "织女穿梭", start: 179, end: 198,
+        rhyme: "织女穿梭左右连，手脚相随不断线。",
+        steps: [
+          "步法左右转换如织布穿梭，以胯带腿、弓步与虚步自然衔接。",
+          "双手一护一推、交替穿出，眼神随前推之手顾盼。",
+          "左右往复连贯不断劲，体现柔和缠丝的攻防转换。"
+        ],
+        breathing: "转腰蓄劲时吸气，穿掌推出时呼气，节奏绵长不断。",
+        mistakes: "忌动作停顿卡壳或上下脱节，弓步定势保持前腿约七成、后腿三成承重。"
+      },
+      {
+        id: 10, seg: 1, name: "穿莲行舟", start: 199, end: 208,
+        rhyme: "穿莲行舟稳中行，身正如舟水上行。",
+        steps: [
+          "步法平稳前移，成稳固弓步，保持上身端正如扁舟行水。",
+          "肩部下沉、以腰轴转动带动双掌如穿莲拨水般柔和向前推进。",
+          "力达掌根而不僵硬，劲意连绵远伸。"
+        ],
+        breathing: "蓄势收掌吸气，穿掌前推时缓呼气。",
+        mistakes: "切忌耸肩前趴或重心忽高忽低，保持尾闾下垂、腰轴稳定。"
+      },
+      {
+        id: 11, seg: 1, name: "海底捞月", start: 209, end: 223,
+        rhyme: "海底捞月脊柱拉，下捞吸气上提呼。",
+        steps: [
+          "以腰力带动手臂向下画弧如水中捞月，做出脊柱对角牵拉感。",
+          "顺势转腰上提，双臂走圆活 8 字轨迹，重心随势平稳转移。",
+          "接续提膝舒展，上下相随、浑然一体。"
+        ],
+        breathing: "下捞展开时吸气，上提收合时缓缓呼气。",
+        mistakes: "常见错误是只用手臂划拉而不转腰；练习时先慢练转腰，让手臂随腰圆活走弧。"
+      },
+      {
+        id: 12, seg: 1, name: "金蝉脱壳", start: 224, end: 244,
+        rhyme: "金蝉脱壳卸缠身，肩胯松开走螺旋。",
+        steps: [
+          "提膝蓄劲握拳，随即落脚变掌、松肩活胯。",
+          "以腰背螺旋转动化解束缚之意，顺势转身穿掌舒展推出。",
+          "整套动作强调提膝、落脚、转身穿掌三环节的同步连贯。"
+        ],
+        breathing: "蓄劲提膝吸气，转身化解放掌时呼气。",
+        mistakes: "忌动作僵直死板或平衡晃动；初期可放慢速度体会肩胯同步旋转。"
+      },
+      {
+        id: 13, seg: 1, name: "道童撞钟", start: 245, end: 263,
+        rhyme: "道童撞钟莫断腰，尾骨垂直对地面。",
+        steps: [
+          "由马步或弓步蓄势，双手收于腰腹或胸前，含蓄聚劲。",
+          "蹬后腿、转腰胯，以整劲向前柔和推出，如道童推木撞钟。",
+          "推至定势时立身中正，松肩坠肘、劲意透达。"
+        ],
+        breathing: "回收蓄劲吸气，前推撞钟时深长呼气。",
+        mistakes: "切忌前扑“断腰”或翘臀，想象尾骨垂直指向地面，用腿腰整劲推动。"
+      },
+      {
+        id: 14, seg: 1, name: "白蛇缠身", start: 264, end: 269,
+        rhyme: "白蛇缠身腰胯活，肩胯同频柔缠绕。",
+        steps: [
+          "步法转换灵活，腰胯与肩背同频转动。",
+          "双臂如白蛇缠绕般紧贴身周走弧线缠丝，柔中带刚。",
+          "动作紧凑连贯，顺势引出下一式推舟之势。"
+        ],
+        breathing: "随缠绕转身自然调息，不憋气、不断劲。",
+        mistakes: "避免肩胯脱节或手臂乱挥，始终保持圆弧贴身运行。"
+      },
+      {
+        id: 15, seg: 1, name: "顺水推舟", start: 270, end: 278,
+        rhyme: "顺水推舟借势行，重心前移步稳停。",
+        steps: [
+          "借上一式缠绕余势，后腿微蹬、重心平稳前移成弓步。",
+          "双臂顺势柔和向前舒展推出，拉开关节与肩背韧带。",
+          "动作流畅自然，如顺水行舟般毫不费力。"
+        ],
+        breathing: "借势蓄劲吸气，顺势前推呼气。",
+        mistakes: "避免猛冲前倾或双肘僵直，保持前膝对准脚尖、微屈留余。"
+      },
+      {
+        id: 16, seg: 1, name: "瞻望前程", start: 279, end: 288,
+        rhyme: "瞻望前程目远眺，弓步舒展气韵高。",
+        steps: [
+          "重心稳步转换，成舒展弓步或侧身架势。",
+          "一手护于额前或上展，一手协同展开，转头远望前方。",
+          "身法舒展大方，体现从容高远之态。"
+        ],
+        breathing: "展身远望时自然吸气，定势沉气时缓呼气。",
+        mistakes: "注意沉肩不耸，眼神与身法方向协调一致，不要低头含胸。"
+      },
+      {
+        id: 17, seg: 1, name: "青龙出海", start: 289, end: 298,
+        rhyme: "青龙出海胯带腿，起脚穿掌气势宏。",
+        steps: [
+          "以胯部转动带动重心前移，双臂圆活舒展蓄势。",
+          "顺势提腿前蹬或舒展起脚，上肢协调前探，如青龙破浪出海。",
+          "定势稳健有力，随即轻柔落脚衔接下式。"
+        ],
+        breathing: "蓄势吸气，起腿舒展出海时呼气。",
+        mistakes: "踢腿高度量力而行，切忌为求高腿而弯腰弓背，支撑腿保持微屈稳定。"
+      },
+      {
+        id: 18, seg: 1, name: "霸王开弓", start: 299, end: 308,
+        rhyme: "霸王开弓左右拉，开胸展背稳如山。",
+        steps: [
+          "落步成稳固马步或弓步，重心沉稳下坐。",
+          "一手向前立掌推出，一手屈肘向侧后拉引，如拉满强弓。",
+          "左右对拉拔长，充分打开胸廓与肩背经络。"
+        ],
+        breathing: "开弓对拉时深吸气，定势沉肩坠肘时缓呼气。",
+        mistakes: "避免挺胸过度导致肋骨外翻或耸肩，做到展而不僵、拉中有松。"
+      },
+      {
+        id: 19, seg: 1, name: "龙潜海底", start: 309, end: 327,
+        rhyme: "龙潜海底低势穿，开胯沉身莫弯腰。",
+        steps: [
+          "由高势转低势，重心缓慢下沉，顺势成仆步或低弓步下潜。",
+          "双臂随身法向下穿引划弧，充分拉伸腿部内侧与腰胯韧带。",
+          "随即蹬腿起身，柔和连贯地过渡到收段招式。"
+        ],
+        breathing: "下潜蓄势时呼气，起身舒展时吸气。",
+        mistakes: "仆步下潜高度务必量力而行，膝盖有旧伤者可调高架势；始终注意膝盖与脚尖同向。"
+      },
+      {
+        id: 20, seg: 1, name: "白猿献果", start: 328, end: 333,
+        rhyme: "第一段尾白猿收，平稳过渡接中流。",
+        steps: [
+          "由低势稳步起身，重心回中，双手再次柔和画圆托出献果。",
+          "作为第一段的收尾与承启，将前 19 式的气机收归平稳。",
+          "呼吸平顺自然，从容衔接第二段第 21 式「游龙戏水」。"
+        ],
+        breathing: "起身吸气，双掌收合献果时缓呼气，气沉丹田。",
+        mistakes: "切忌收段草率赶节奏，把重心与呼吸稳住再进入第二段。"
+      },
+
+      // === 第二段（21–40式）与第三段（41–60式）：完整动作解析 ===
+      {"id": 21, "seg": 2, "name": "游龙戏水", "start": 334, "end": 343, "rhyme": "游龙戏水步轻挪，双掌翻波势柔和。", "steps": ["承接第一段收尾，重心平稳前移，前脚轻灵虚点过渡成弓步。", "双掌随腰胯微转在体前如游龙戏水般柔和前送、轻巧翻波。", "周身松活连贯，顺势拉开第二段序幕。"], "breathing": "转腰蓄劲时吸气，双掌柔和前送时呼气。", "mistakes": "避免动作僵硬生猛，保持手脚相随、重心平稳前移。"},
+      {"id": 22, "seg": 2, "name": "隔窗吹灯", "start": 344, "end": 358, "rhyme": "隔窗吹灯臂上舒，转体旋腰气贯通。", "steps": ["两脚稳立，双臂由体前缓缓向上高举舒展，抬头微仰拉展胸腹与脊柱。", "以腰为轴柔和转身，双臂顺势向侧上方划弧舒展，如隔窗轻拂灯火。", "转身落臂过渡自然，肩背充分松开。"], "breathing": "双臂上举展胸时深吸气，转身落势时缓缓呼气。", "mistakes": "上举时切忌耸肩缩颈，保持颈肩放松与下盘稳固。"},
+      {"id": 23, "seg": 2, "name": "海底捞针", "start": 359, "end": 371, "rhyme": "海底捞针弯腰探，俯身舒背莫猛弯。", "steps": ["两脚开立稳固，双臂向两侧微展蓄势。", "以髋部为折点缓缓俯身下探，双手顺势向地面捞探，充分拉伸腰背与腿后侧筋络。", "下探到位后屈膝沉胯，为下一式上举蓄劲。"], "breathing": "俯身下探时缓缓呼气，蓄劲准备起身时自然吸气。", "mistakes": "腰椎不适或柔韧性不足者切勿强行直腿硬弯，可微屈膝量力下探，起身要缓慢防头晕。"},
+      {"id": 24, "seg": 2, "name": "霸王举鼎", "start": 372, "end": 378, "rhyme": "霸王举鼎力从根，双掌托天稳下盘。", "steps": ["承接下探之势，双腿蹬地稳住马步，起身时力从脚下起、经腰脊向上传导。", "双手如托举巨鼎般由下向上高举过头，掌心朝上舒展撑开。", "定势时下盘沉稳、脊柱上下对拔。"], "breathing": "起身双掌托举时深吸气，定势沉肩稳步时缓呼气。", "mistakes": "避免只靠双臂蛮力上举而塌腰，应沉胯稳马步、松肩托举。"},
+      {"id": 25, "seg": 2, "name": "朝天擎香", "start": 379, "end": 388, "rhyme": "朝天擎香指苍穹，弓步舒身意境隆。", "steps": ["重心侧移成舒展弓步，一臂向上直伸擎天、掌指轻展，如道家朝天敬香。", "另一手协调护于体侧或胸腹前，上下呼应、拉长侧腰经络。", "随即转腰换势，动作舒缓端庄。"], "breathing": "上擎展身时吸气，沉胯定势与转换时缓呼气。", "mistakes": "上擎之臂保持微松舒展而非僵直锁肘，注意后脚蹬实不飘起。"},
+      {"id": 26, "seg": 2, "name": "铁门双开", "start": 389, "end": 398, "rhyme": "铁门双开蓄而后，两臂横撑气势厚。", "steps": ["沉胯成稳固低马步或弓步，双臂先向体前微合蓄劲。", "以腰背之力带动双臂向左右两侧柔和撑开，如推开沉重铁门。", "眼神顾盼前方，体会由合转开的缠丝劲意。"], "breathing": "内合蓄劲时吸气，双臂外撑打开时深呼气。", "mistakes": "避免耸肩外翻肘尖，应沉肩坠肘、以背带臂横开。"},
+      {"id": 27, "seg": 2, "name": "双龙戏球", "start": 399, "end": 413, "rhyme": "双龙戏球转腰忙，左右环抱走圆弧。", "steps": ["重心在两腿间左右平稳转换，步法在弓步与低步间圆活切换。", "双臂如双龙绕珠般在体前上下翻滚、画圆环抱，柔中带刚。", "腰胯持续转动，动作连绵不断、眼神随手势流转。"], "breathing": "随左右转腰开合自然配合，开吸合呼、气息匀畅。", "mistakes": "切忌只用手臂在胸前乱画圈，必须以腰胯转动带动双臂画圆。"},
+      {"id": 28, "seg": 2, "name": "童子抱琴", "start": 414, "end": 423, "rhyme": "童子抱琴步轻移，手抱胸前意安宁。", "steps": ["重心后移并轻灵上步过渡，成虚实分明的轻稳步法。", "一臂上扬引势后回落，双手如抱古琴般柔和合于胸腹前。", "身形端正从容，神情安详内敛。"], "breathing": "起势引手吸气，回抱定势时缓呼气。", "mistakes": "抱琴时双肘自然下垂、腋下留虚，不要紧夹胸廓或身体后仰。"},
+      {"id": 29, "seg": 2, "name": "青龙撅尾", "start": 424, "end": 433, "rhyme": "青龙撅尾单腿立，后撩伸腿展腰脊。", "steps": ["支撑腿稳固微屈，另一腿提膝蓄势，双手合护于胸前保持中正平衡。", "上身顺势前俯，提起的腿向后上方舒展蹬撩，如青龙摆尾，同时双手协调前探平衡。", "定势舒展后轻柔收腿还原。"], "breathing": "提膝蓄势吸气，后撩伸展时呼气。", "mistakes": "单腿后撩对平衡要求较高，切忌勉强追求高度导致重心失控；初学可降低后踢高度或扶墙练习。"},
+      {"id": 30, "seg": 2, "name": "灵猴偷桃", "start": 434, "end": 448, "rhyme": "灵猴偷桃身敏捷，提膝探手又下蹲。", "steps": ["承接上式轻灵转换，单腿独立提膝，同时一手轻巧向前探出、一手护身，姿态机敏。", "随即落步开胯成稳固低马步，一臂上架、一手回护腰间，攻防转换紧凑。", "动作轻快圆活而不失沉稳。"], "breathing": "提膝探手时吸气，落步沉胯定势时呼气。", "mistakes": "提膝与落步转换要轻灵稳健，避免砸地或身体左右摇晃。"},
+      {"id": 31, "seg": 2, "name": "旋转乾坤", "start": 449, "end": 468, "rhyme": "旋转乾坤腰为轴，俯仰旋身一周游。", "steps": ["两脚稳扎地面，以腰胯为轴心带动上身做大幅度俯身、侧转、后仰的圆周旋转。", "双臂随身法画大圆运转，如搅动乾坤，充分松动脊柱、腰胯与肩背。", "旋转过程连绵柔和，速度均匀。"], "breathing": "俯身转下时呼气，旋身仰起展开时深吸气。", "mistakes": "后仰幅度务必量力而行，切忌猛甩腰颈，高血压或眩晕者应减小俯仰幅度。"},
+      {"id": 32, "seg": 2, "name": "回身射箭", "start": 469, "end": 478, "rhyme": "回身射箭转步快，前推后拉眼神在。", "steps": ["扣脚转腰回身，步法迅速而平稳地转换为反方向弓步。", "一手向前舒展指出，另一手屈肘向后拉弦，做到转身与出掌同步。", "目光锐利注视前指方向，拉展胸背。"], "breathing": "转身蓄劲吸气，开弓射箭定势时呼气。", "mistakes": "避免先转上半身再拖脚步，应以脚带动胯、以胯带动肩手同步完成回身。"},
+      {"id": 33, "seg": 2, "name": "推窗望月", "start": 479, "end": 493, "rhyme": "推窗望月掌根劲，侧身延展意境深。", "steps": ["步法轻灵侧转并上步，一掌向前上方柔和推出、力达掌根，如推开窗棂。", "另一掌轻扶协衬，身形舒展微侧，脊柱向上延展。", "眼神随掌势望向斜上方，气韵悠远。"], "breathing": "转步蓄势吸气，推窗展脊时缓呼气。", "mistakes": "忌推掌时耸肩或前倾压膝，保持立身中正与脊柱延展。"},
+      {"id": 34, "seg": 2, "name": "仙鹤伸腿", "start": 494, "end": 503, "rhyme": "仙鹤伸腿稳如松，由胯带腿劲内拢。", "steps": ["单腿稳固支撑、膝盖微屈，双手于体前轻合聚气稳住中轴。", "由胯部带动另一腿向侧后方舒展伸直，脚尖微勾，两臂向前后展翅平衡。", "体会腿部与侧腰的充分拉伸，保持片刻后平稳收回。"], "breathing": "聚气立稳吸气，伸腿展翅时深长呼气。", "mistakes": "支撑腿切勿完全绷直锁死，抬腿高度顺其自然，避免为了踢高而塌腰失衡。"},
+      {"id": 35, "seg": 2, "name": "流星赶月", "start": 504, "end": 511, "rhyme": "流星赶月势连贯，展臂跨步疾如风。", "steps": ["由单腿平衡轻灵落步，双臂向左右充分平展打开，如流星划空。", "随即迅速上步转成舒展弓步，前臂顺势前穿直出，势若追月。", "前后衔接紧凑流畅，劲意不断。"], "breathing": "落步展臂吸气，跨步前穿时呼气。", "mistakes": "步法推进要贴地轻稳，避免前冲过猛导致前膝大幅超过脚尖。"},
+      {"id": 36, "seg": 2, "name": "盘龙卧虎", "start": 512, "end": 518, "rhyme": "盘龙卧虎低架稳，屈膝沉胯势如山。", "steps": ["顺上式前穿之势迅速沉胯屈膝，形成低矮稳固的盘龙低架（近似歇步或低扑步）。", "一手前探或上架护头，一手护于侧下方，身形紧凑含蓄如龙盘虎卧。", "下盘扎实蓄劲，随即借腿力蹬起。"], "breathing": "沉身下蹲时呼气，蓄势准备起身时吸气。", "mistakes": "低架深度按自身膝踝柔韧度调整，膝盖不适者改用高架微蹲即可，切勿硬蹲伤膝。"},
+      {"id": 37, "seg": 2, "name": "顶天立地", "start": 519, "end": 533, "rhyme": "顶天立地脊柱拔，一手擎天一按地。", "steps": ["由低架稳步蹬地起身，重心平稳前移步法舒展。", "一臂由下向上划弧托举擎天，另一手配合下按或后伸，脊柱上下对拉拔长。", "转身划弧转换，充分激活任督二脉与肩背。"], "breathing": "起身托天时深吸气，松沉转换时缓呼气。", "mistakes": "托举时注意沉肩、不可硬挺胸肋，体会两脚扎地、头顶悬空的上下对拔。"},
+      {"id": 38, "seg": 2, "name": "蛟龙转身", "start": 534, "end": 543, "rhyme": "蛟龙转身步圆活，手脚齐转不拖沓。", "steps": ["以脚掌为轴灵活扣脚碾转，腰胯带动全身圆润转身。", "双手在胸腹前柔和抱合旋绕，随身法转换方向。", "转身落位稳健，重心虚实清晰。"], "breathing": "随转身自然调息，气沉丹田不浮躁。", "mistakes": "避免转身时膝盖拧转受力，应先松胯扣脚再转腰。"},
+      {"id": 39, "seg": 2, "name": "乌龙摆尾", "start": 544, "end": 553, "rhyme": "乌龙摆尾腿轻摆，腰胯领动莫甩臂。", "steps": ["单腿稳固支撑，另一腿柔和向前上方摆踢，如乌龙摆尾。", "腰胯大幅度配合转动，双臂随势自然协调护摆，落地成稳固弓步。", "收势沉稳，眼神随势顾盼。"], "breathing": "摆腿蓄发时吸气，落步定势时呼气。", "mistakes": "切忌手臂先于腰胯乱甩，踢摆时保持上身立正、不后仰借力。"},
+      {"id": 40, "seg": 2, "name": "白猿献果", "start": 554, "end": 563, "rhyme": "二段收尾白猿现，平稳聚气接三篇。", "steps": ["重心平稳转换，成稳固步法，双肘画圆带动双掌柔和向前托出献果。", "将第二段大幅度转身与平衡动作后的气息重新归于平稳沉静。", "收合蓄劲，从容过渡到第三段内炼组。"], "breathing": "展臂吸气，前送收合时深长呼气，气归丹田。", "mistakes": "经过中段高强度动作后容易呼吸急促，借本式放慢节奏、调匀气息。"},
+      {"id": 41, "seg": 3, "name": "万念归一", "start": 564, "end": 583, "rhyme": "万念归一双掌合，举臂冲霄神气凝。", "steps": ["步法由弓步转正成开立步，双臂先柔和前合引气。", "两臂由体前缓缓向上交叉高举过头，掌心相合或交叠，抬头凝神。", "借动作收摄杂念，进入第三段道家内炼意境。"], "breathing": "双臂上举合掌时深长吸气，定势凝神时缓缓呼气。", "mistakes": "上举时切忌憋气或耸肩，保持胸腹松畅、心神宁静。"},
+      {"id": 42, "seg": 3, "name": "仰敬天神", "start": 584, "end": 593, "rhyme": "仰敬天神开胸怀，双手捧天采清阳。", "steps": ["由上式落胯微蹲蓄势，随即蹬腿起身、抬头仰望天空。", "双臂由体侧向上柔和捧举打开，掌心朝上，胸廓充分舒展如礼敬天神。", "体会心胸开阔、采纳天地清气之感。"], "breathing": "起身仰望、双臂捧天时深吸气，停顿回落时缓呼气。", "mistakes": "仰头幅度适中即可，颈椎不适者微抬下颌、眼神上望即可，切忌猛力后折颈部。"},
+      {"id": 43, "seg": 3, "name": "俯拜地灵", "start": 594, "end": 608, "rhyme": "俯拜地灵合掌降，深躬舒脊礼厚土。", "steps": ["双臂上合于头顶，随即双手合掌沿胸前中线缓缓下落。", "以髋部折弯缓慢俯身深躬，双臂顺势向下、向两侧舒展摆开，如虔诚拜谢地灵。", "在深俯状态充分放松脊柱与肩颈。"], "breathing": "合掌准备时吸气，俯身深躬下落时深长呼气。", "mistakes": "俯身务必缓慢轻柔，腿后侧过紧可微屈膝；切忌屏气硬压。"},
+      {"id": 44, "seg": 3, "name": "羽化登天", "start": 609, "end": 618, "rhyme": "羽化登天缓缓起，双翼舒展势飘然。", "steps": ["承接俯拜低势，以腰背节节卷起带动上身缓缓直立。", "双臂如仙人展翼般由下向两侧高举舒展，抬头微仰、周身轻灵通透。", "动作如羽化飞升般舒缓连绵。"], "breathing": "随起身展臂缓缓深吸气，至最高点自然停顿微呼。", "mistakes": "起身速度切忌过快以免体位性头晕，感受脊柱自尾闾向上逐节展开。"},
+      {"id": 45, "seg": 3, "name": "化气入丹", "start": 619, "end": 623, "rhyme": "化气入丹双掌落，引气归元守中宫。", "steps": ["重心略向一侧转换，双臂由上方柔和收回体前。", "双手如导引清气般轻柔下按收合，意念将周身之气缓缓归入下丹田。", "动作简练沉静，承上启下。"], "breathing": "收掌下引时深长呼气，意守丹田。", "mistakes": "切忌流于形式草草带过，虽时长较短，但要体会气沉丹田的安稳感。"},
+      {"id": 46, "seg": 3, "name": "倒脱朝靴", "start": 624, "end": 642, "rhyme": "倒脱朝靴前蹬脚，转身拂手步灵活。", "steps": ["由弓步蓄势转单腿支撑，一腿柔和向前上方踢蹬，同时上肢协调前探。", "落脚后随即转腰换步，双臂左右舒展划弧，如褪去朝靴般轻灵洒脱。", "连续转身衔接流畅，下盘稳而不滞。"], "breathing": "前蹬踢腿时呼气，落步转身舒展时吸气。", "mistakes": "前踢时支撑腿微屈稳固，转身以胯带腿，避免重心摇晃。"},
+      {"id": 47, "seg": 3, "name": "太子金锤", "start": 643, "end": 648, "rhyme": "太子金锤马步稳，含蓄发劲藏攻防。", "steps": ["迅速落步成稳固马步，重心下沉如磐石。", "双手变拳，一拳护于腰腹、一拳沉稳蓄发，体现柔中寓刚的技击含义。", "动作紧凑有力，随即衔接射箭之势。"], "breathing": "落步沉胯、握拳蓄发时短促有力地呼气。", "mistakes": "握拳宜松紧适度，切忌僵硬耸肩或上身前倾。"},
+      {"id": 48, "seg": 3, "name": "立身射箭", "start": 649, "end": 662, "rhyme": "立身射箭弓步展，转腰开臂势轩昂。", "steps": ["蹬后腿成舒展弓步，双臂前伸合引蓄势。", "随即转腰向侧后方拉引开弓，前臂舒展伸直、后臂拉满，立身中正轩昂。", "左右顾盼有神，拉展上背与胸廓。"], "breathing": "蓄势吸气，开弓展臂定势时缓呼气。", "mistakes": "保持脊柱直立不歪斜，弓步前膝对准脚尖，切忌塌腰。"},
+      {"id": 49, "seg": 3, "name": "平分秋色", "start": 663, "end": 673, "rhyme": "平分秋色单腿起，双臂高举分阴阳。", "steps": ["重心移至支撑腿，轻灵转体并提膝独立。", "双臂由体前向上高举展开，左右对称舒展如平分秋色。", "保持单腿平衡，姿态优雅大方。"], "breathing": "提膝举臂时吸气，保持平衡时自然调息。", "mistakes": "提膝时收腹立腰稳住核心，支撑脚五趾轻抓地面防晃动。"},
+      {"id": 50, "seg": 3, "name": "无量天尊", "start": 674, "end": 683, "rhyme": "再现无量天尊势，独立合掌定心神。", "steps": ["在单腿独立或轻稳过渡中，双臂由平展向胸前柔和收合。", "一掌立于胸前、一掌轻护下丹田（或双掌轻合），再现道家礼敬收心之姿。", "在动中求静，高度凝神。"], "breathing": "收手定势时缓缓呼气，心静气平。", "mistakes": "避免在单腿转换中急躁失衡，宁可放慢速度先稳住下盘。"},
+      {"id": 51, "seg": 3, "name": "黄龙入洞", "start": 684, "end": 693, "rhyme": "黄龙入洞低身穿，顺势沉胯伏地行。", "steps": ["由高势顺势落步开胯，重心缓慢下沉成舒展低弓步或半仆步。", "一手上架护额、一手顺势向侧下方穿插探出，如黄龙蜿蜒入洞。", "腰胯柔韧拉伸，劲意连贯不断。"], "breathing": "落步下沉穿掌时呼气，蓄势过渡时吸气。", "mistakes": "下沉时保持上身微立而不驼背，膝盖方向始终顺着脚尖。"},
+      {"id": 52, "seg": 3, "name": "燕子斜飞", "start": 694, "end": 713, "rhyme": "燕子斜飞贴地掠，起身穿掌势轻盈。", "steps": ["顺上式成低仆步，一手贴近地面轻灵抄掠、一手高举平衡，如燕子低空斜飞。", "随即蹬后腿顺势起身成舒展弓步，前臂斜上方穿出展翼。", "低伏与高展形成鲜明对比，极具舒展美感。"], "breathing": "低势抄水时呼气，起身斜飞舒展时深吸气。", "mistakes": "低仆步对胯部与膝盖考验较大，初学请根据柔韧度抬高架势，切忌硬压伤膝。"},
+      {"id": 53, "seg": 3, "name": "青龙出海", "start": 714, "end": 718, "rhyme": "再展青龙出海势，起脚前探气如虹。", "steps": ["重心迅速移至支撑腿，以胯带腿向前上方舒展起脚踢出。", "上肢协调前探呼应，身形挺拔如青龙破浪再现。", "出腿干脆轻灵，随即稳步落地。"], "breathing": "起腿出海时呼气，落步时自然吸气。", "mistakes": "保持上身端正不后仰，踢腿高度适中、重在舒展连贯。"},
+      {"id": 54, "seg": 3, "name": "南山探宝", "start": 719, "end": 733, "rhyme": "南山探宝合抱转，弓步探寻步步稳。", "steps": ["落步成稳固马步或弓步，双臂在胸前柔和交叉合抱蓄势。", "随即转腰换步，一手轻展护侧、一手向前柔和探出，如入南山寻宝。", "步法由实转虚轻灵前迈，动作从容舒缓。"], "breathing": "合抱蓄势吸气，转腰前探时缓呼气。", "mistakes": "避免动作生硬顿挫，保持眼神随探出之手、身步协调。"},
+      {"id": 55, "seg": 3, "name": "雄鹰扑食", "start": 734, "end": 738, "rhyme": "雄鹰扑食前探势，双翼展开势凌厉。", "steps": ["上步蓄势，双臂先合于胸前如鹰爪蓄力，随即向两侧高展如雄鹰振翅。", "重心略前倾下扑，身姿矫健舒展，气势开阔。", "随即顺势收转过渡至下一式独立平衡。"], "breathing": "振翅展臂吸气，前扑发势时呼气。", "mistakes": "前扑时仍需以脚下稳固为根，不可重心失控向前跌冲。"},
+      {"id": 56, "seg": 3, "name": "金鸡独立", "start": 739, "end": 754, "rhyme": "金鸡独立稳如钟，提膝展臂气神通。", "steps": ["转身稳立于单腿之上，支撑腿微屈扎根，另一腿高提膝盖。", "双臂配合柔和上举或前后舒展平衡，如金鸡独立于山巅。", "稳住呼吸与中轴，保持定势片刻体会静中生定。"], "breathing": "提膝立稳时吸气，定势保持时细慢匀长呼吸。", "mistakes": "单腿独立时间较长，若平衡不稳可适当降低提膝高度，切忌憋气僵硬。"},
+      {"id": 57, "seg": 3, "name": "催马敬酒", "start": 755, "end": 768, "rhyme": "催马敬酒立单腿，旋腕托举意从容。", "steps": ["承接单腿独立架势（或微调重心），提膝保持稳健。", "上肢一手旋腕向前上方柔和托举如敬酒，另一手协调舒展保持平衡。", "随后轻柔落步，衔接末尾收功招式。"], "breathing": "随托举舒展自然呼吸，气沉丹田稳住下盘。", "mistakes": "避免因上肢动作破坏单腿平衡，核心微收、支撑脚踏实。"},
+      {"id": 58, "seg": 3, "name": "道童撞钟", "start": 769, "end": 778, "rhyme": "尾声再撞道童钟，马步回护气沉雄。", "steps": ["落步成弓步，双手合劲向前柔和推出撞钟。", "随即转回正面稳固马步，双手于小腹前合抱聚气。", "整劲充沛而渐趋柔和，准备收功。"], "breathing": "前推撞钟时呼气，回马步合抱时吸气。", "mistakes": "尾声阶段容易松懈弯腰，仍须保持尾骨垂直、立身中正。"},
+      {"id": 59, "seg": 3, "name": "老道理须", "start": 779, "end": 788, "rhyme": "老道理须臂高舒，轻抚长须意悠然。", "steps": ["双腿稳立起身，双臂由两侧向斜上方大幅度舒展打开，抬头展胸。", "随即双手轻柔收回体前、由上而下缓缓捋下，如老道悠然理须。", "节奏明显放缓，将全套气息引回平和。"], "breathing": "双臂高展时深吸气，双手轻抚下落时深长呼气。", "mistakes": "动作要极度松柔缓慢，体会全身肌肉与关节的彻底放松。"},
+      {"id": 60, "seg": 3, "name": "金液还丹", "start": 789, "end": 825, "rhyme": "金液还丹收全功，叠掌丹田万籁空。", "steps": ["两脚缓缓并拢还原无极步，双臂自然垂落并轻柔引气归中。", "双手相叠轻贴于下丹田（肚脐下方），微闭或垂帘凝视，静立片刻体悟气息归元。", "最后行道家收礼（单掌立礼/抱拳礼），从容收功，切忌仓促散步。"], "breathing": "叠掌静立时做 3–5 次深慢匀长的腹式呼吸，吸气微隆、呼气归丹田，随后恢复自然呼吸。", "mistakes": "收功是全套养生效果的关键，切忌打完最后一动立刻喝凉水、吹风或急走，应静立养气半分钟左右。"}
+    ];
+
+    const SEGMENT_LABELS = {
+      1: "第一段 · 基础桩步与身法伸展",
+      2: "第二段 · 转身平衡与攻防转换",
+      3: "第三段 · 道家内炼与气息收放"
+    };
+
+    const STORAGE_KEY = "taiyi_chenmingzhi_v1";
+
+    const state = {
+      activeId: 1,
+      loopEnabled: false,
+      mirrorEnabled: false,
+      playbackRate: 1,
+      segFilter: "all",
+      onlyFocus: false,
+      searchQuery: "",
+      masteredIds: new Set(),
+      focusIds: new Set(),
+      notes: {},
+      startOffsets: {}
+    };
+
+    let loopMonitorTimer = null;
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function getActivePosture() {
+      return POSTURES.find((p) => p.id === state.activeId) || POSTURES[0];
+    }
+
+    function getEffectiveRange(posture) {
+      const offset = state.startOffsets[posture.id] || 0;
+      const start = Math.max(0, posture.start + offset);
+      const end = Math.max(start + 2, posture.end);
+      return { start, end };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.masteredIds)) state.masteredIds = new Set(parsed.masteredIds);
+        if (Array.isArray(parsed.focusIds)) state.focusIds = new Set(parsed.focusIds);
+        if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+        if (parsed.startOffsets && typeof parsed.startOffsets === "object") state.startOffsets = parsed.startOffsets;
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            masteredIds: Array.from(state.masteredIds),
+            focusIds: Array.from(state.focusIds),
+            notes: state.notes,
+            startOffsets: state.startOffsets
+          })
+        );
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-4");
+      el.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-4");
+      }, 2200);
+    }
+
+    function clearLoopTimer() {
+      if (loopMonitorTimer) {
+        clearInterval(loopMonitorTimer);
+        loopMonitorTimer = null;
+      }
+    }
+
+    function buildEmbedUrl(start, end, autoPlay) {
+      const base = `https://www.youtube.com/embed/${VIDEO_ID}?si=${EMBED_SI}&start=${start}&end=${end}`;
+      return autoPlay ? `${base}&autoplay=1` : base;
+    }
+
+    function seekToActivePosture(autoPlay = true) {
+      const posture = getActivePosture();
+      const { start, end } = getEffectiveRange(posture);
+      const iframe = document.getElementById("ytEmbedIframe");
+      if (iframe) {
+        iframe.src = buildEmbedUrl(start, end, autoPlay);
+      }
+      scheduleLoopIfEnabled();
+    }
+
+    function scheduleLoopIfEnabled() {
+      clearLoopTimer();
+      if (!state.loopEnabled) return;
+      const posture = getActivePosture();
+      const { start, end } = getEffectiveRange(posture);
+      const intervalMs = Math.max(4000, (end - start + 2) * 1000);
+      loopMonitorTimer = setInterval(() => {
+        if (!state.loopEnabled) {
+          clearLoopTimer();
+          return;
+        }
+        const iframe = document.getElementById("ytEmbedIframe");
+        if (iframe) {
+          iframe.src = buildEmbedUrl(start, end, true);
+        }
+      }, intervalMs);
+    }
+
+    function renderPlayerMeta() {
+      const p = getActivePosture();
+      const { start, end } = getEffectiveRange(p);
+      const numStr = String(p.id).padStart(2, "0");
+
+      document.getElementById("activeSeal").textContent = `第 ${numStr} 式`;
+      document.getElementById("activeTitle").textContent = p.name;
+      document.getElementById("activeSegmentBadge").textContent = `第${["一", "二", "三"][p.seg - 1]}段`;
+      document.getElementById("activeTimeRange").textContent = `${formatTime(start)} – ${formatTime(end)}`;
+      document.getElementById("btnOpenYoutube").href = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${start}s`;
+
+      // Mirror state
+      document.getElementById("playerTransformWrap").classList.toggle("mirror-active", state.mirrorEnabled);
+      document.getElementById("mirrorIndicator").classList.toggle("hidden", !state.mirrorEnabled);
+
+      const btnMirror = document.getElementById("btnMirror");
+      btnMirror.textContent = state.mirrorEnabled ? "🪞 镜像翻转：开" : "🪞 镜像翻转";
+      btnMirror.className = `rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+        state.mirrorEnabled
+          ? "bg-[#3D6B5E] text-white"
+          : "border border-[#D7CCB8] bg-white text-[#4F5953] hover:bg-[#EFE8DA]"
+      }`;
+
+      const btnLoop = document.getElementById("btnLoop");
+      btnLoop.textContent = state.loopEnabled ? "🔁 定时自动重播：开" : "🔁 定时自动重播：关";
+      btnLoop.className = `rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+        state.loopEnabled
+          ? "bg-[#E8F0ED] text-[#2A5045] border border-[#3D6B5E]"
+          : "border border-[#D7CCB8] bg-white text-[#4F5953] hover:bg-[#EFE8DA]"
+      }`;
+    }
+
+    function renderActiveCard() {
+      const p = getActivePosture();
+      const numStr = String(p.id).padStart(2, "0");
+      const isMastered = state.masteredIds.has(p.id);
+      const isFocus = state.focusIds.has(p.id);
+      const hasDetail = Array.isArray(p.steps) && p.steps.length > 0;
+
+      document.getElementById("cardHeading").textContent = `第 ${numStr} 式 · ${p.name}`;
+      const badge = document.getElementById("detailReadyBadge");
+      if (hasDetail) {
+        badge.textContent = "完整详解";
+        badge.className = "rounded-full bg-[#E8F0ED] px-2.5 py-0.5 text-[11px] font-medium text-[#3D6B5E]";
+      } else {
+        badge.textContent = "已接入时间戳 · 详解待补全";
+        badge.className = "rounded-full bg-[#EFE9DC] px-2.5 py-0.5 text-[11px] font-medium text-[#5C6660]";
+      }
+
+      document.getElementById("cardRhyme").textContent = p.rhyme
+        ? `「${p.rhyme}」`
+        : `${SEGMENT_LABELS[p.seg]}（可直接点击上方播放器循环跟练本式）`;
+
+      const btnMaster = document.getElementById("btnToggleMaster");
+      btnMaster.textContent = isMastered ? "✓ 已掌握" : "打卡掌握";
+      btnMaster.className = `rounded-full px-3.5 py-1 text-xs font-medium transition ${
+        isMastered
+          ? "bg-[#3D6B5E] text-white hover:bg-[#31574C]"
+          : "border border-[#3D6B5E] bg-white text-[#3D6B5E] hover:bg-[#E8F0ED]"
+      }`;
+
+      const btnFocus = document.getElementById("btnToggleFocus");
+      btnFocus.textContent = isFocus ? "★ 重点攻克中" : "☆ 重点攻克";
+      btnFocus.className = `rounded-full border px-3 py-1 text-xs font-medium transition ${
+        isFocus
+          ? "border-[#A93F35] bg-[#F9EAE8] text-[#A93F35]"
+          : "border-[#D7CCB8] bg-white text-[#4F5953] hover:bg-[#EFE8DA]"
+      }`;
+
+      const body = document.getElementById("cardAnalysisBody");
+      if (hasDetail) {
+        body.innerHTML = `
+          <div>
+            <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-[#3D6B5E]">一、动作分解</h4>
+            <ol class="space-y-2 text-xs leading-relaxed text-[#2F3732] sm:text-sm">
+              ${p.steps
+                .map(
+                  (s, i) => `
+                <li class="flex gap-2">
+                  <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E8F0ED] text-[10px] font-bold text-[#3D6B5E]">${i + 1}</span>
+                  <span>${s}</span>
+                </li>`
+                )
+                .join("")}
+            </ol>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl bg-[#E8F0ED]/70 p-3.5">
+              <h4 class="mb-1 text-xs font-bold text-[#2A5045]">二、呼吸与意念</h4>
+              <p class="text-xs leading-relaxed text-[#2F3732]">${p.breathing}</p>
+            </div>
+            <div class="rounded-xl bg-[#F9EAE8]/75 p-3.5">
+              <h4 class="mb-1 text-xs font-bold text-[#A93F35]">三、常见误区与纠偏</h4>
+              <p class="text-xs leading-relaxed text-[#6E2620]">${p.mistakes}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="rounded-xl border border-dashed border-[#D7CCB8] bg-[#F7F3EA]/70 p-4 text-xs leading-relaxed text-[#4F5953]">
+            <p class="font-medium text-[#1F2421]">本式已精准绑定陈茗芝原视频时间点（${formatTime(p.start)} – ${formatTime(p.end)}），可直接开启「0.75x 慢放 + 单式循环 + 镜像翻转」跟练。</p>
+            <p class="mt-1.5">当前版本已优先完成<strong>第一段（第 1–20 式）</strong>的逐式文字解析；确认手感与时间点满意后，可继续一键补齐第二、三段（第 21–60 式）文字详解。</p>
+          </div>
+        `;
+      }
+
+      const noteEl = document.getElementById("personalNote");
+      noteEl.value = state.notes[p.id] || "";
+    }
+
+    function renderSidebar() {
+      const count = state.masteredIds.size;
+      document.getElementById("progressCount").textContent = `${count} / 60`;
+      document.getElementById("progressBar").style.width = `${Math.round((count / 60) * 100)}%`;
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        const seg = btn.getAttribute("data-seg");
+        const active = state.segFilter === seg;
+        btn.className = `seg-btn rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+          active
+            ? "bg-[#3D6B5E] text-white"
+            : "border border-[#D7CCB8] bg-white text-[#4F5953] hover:bg-[#EFE8DA]"
+        }`;
+      });
+
+      const btnFilterFocus = document.getElementById("btnFilterFocus");
+      btnFilterFocus.className = `rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+        state.onlyFocus
+          ? "border-[#A93F35] bg-[#F9EAE8] text-[#A93F35]"
+          : "border-[#D7CCB8] bg-white text-[#4F5953] hover:bg-[#EFE8DA]"
+      }`;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = POSTURES.filter((p) => {
+        if (state.segFilter !== "all" && String(p.seg) !== state.segFilter) return false;
+        if (state.onlyFocus && !state.focusIds.has(p.id)) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !String(p.id).includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("postureList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-[#6A736D]">未找到匹配的招式</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((p) => {
+          const isActive = p.id === state.activeId;
+          const isMastered = state.masteredIds.has(p.id);
+          const isFocus = state.focusIds.has(p.id);
+          const { start } = getEffectiveRange(p);
+          const hasDetail = Array.isArray(p.steps);
+
+          return `
+            <button
+              type="button"
+              data-action="select-posture"
+              data-id="${p.id}"
+              class="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left transition ${
+                isActive ? "bg-[#E8F0ED]" : "hover:bg-[#F7F3EA]"
+              }"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                  isMastered
+                    ? "bg-[#3D6B5E] text-white"
+                    : isActive
+                    ? "bg-[#A93F35] text-white"
+                    : "bg-[#EFE9DC] text-[#4F5953]"
+                }">
+                  ${isMastered ? "✓" : String(p.id).padStart(2, "0")}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="truncate text-xs font-semibold ${isActive ? "text-[#1F2421]" : "text-[#2F3732]"}">${p.name}</span>
+                    ${isFocus ? `<span class="text-[11px] text-[#A93F35]">★</span>` : ""}
+                    ${hasDetail ? `<span class="rounded bg-[#FCF9F2] px-1 text-[10px] text-[#3D6B5E] border border-[#D7E6E1]">详解</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <span class="shrink-0 font-mono text-[11px] ${isActive ? "font-bold text-[#A93F35]" : "text-[#6A736D]"}">
+                ${formatTime(start)}
+              </span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      renderPlayerMeta();
+      renderActiveCard();
+      renderSidebar();
+    }
+
+    function selectPosture(id, shouldSeek = true) {
+      state.activeId = id;
+      renderAll();
+      if (shouldSeek) {
+        seekToActivePosture(true);
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("postureList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action='select-posture']");
+      if (!btn) return;
+      selectPosture(Number(btn.getAttribute("data-id")), true);
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      const prevId = state.activeId > 1 ? state.activeId - 1 : 60;
+      selectPosture(prevId, true);
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const nextId = state.activeId < 60 ? state.activeId + 1 : 1;
+      selectPosture(nextId, true);
+    });
+
+    document.getElementById("btnReplay").addEventListener("click", () => {
+      seekToActivePosture(true);
+      showToast(`已重播：第 ${String(state.activeId).padStart(2, "0")} 式 ${getActivePosture().name}`);
+    });
+
+    document.getElementById("btnLoop").addEventListener("click", () => {
+      state.loopEnabled = !state.loopEnabled;
+      renderPlayerMeta();
+      if (state.loopEnabled) {
+        seekToActivePosture(true);
+        showToast("已开启本式定时自动重播");
+      } else {
+        clearLoopTimer();
+        showToast("已关闭自动重播");
+      }
+    });
+
+    document.getElementById("btnMirror").addEventListener("click", () => {
+      state.mirrorEnabled = !state.mirrorEnabled;
+      renderPlayerMeta();
+      showToast(state.mirrorEnabled ? "已开启镜像翻转（同向跟练视角）" : "已恢复原始视角");
+    });
+
+    document.getElementById("btnStartMinus").addEventListener("click", () => {
+      const id = state.activeId;
+      state.startOffsets[id] = (state.startOffsets[id] || 0) - 1;
+      saveState();
+      renderAll();
+      seekToActivePosture(true);
+      showToast("本式起始点已提前 1 秒");
+    });
+
+    document.getElementById("btnStartPlus").addEventListener("click", () => {
+      const id = state.activeId;
+      state.startOffsets[id] = (state.startOffsets[id] || 0) + 1;
+      saveState();
+      renderAll();
+      seekToActivePosture(true);
+      showToast("本式起始点已延后 1 秒");
+    });
+
+    document.getElementById("btnToggleMaster").addEventListener("click", () => {
+      const p = getActivePosture();
+      if (state.masteredIds.has(p.id)) {
+        state.masteredIds.delete(p.id);
+        showToast(`已取消「${p.name}」掌握打卡`);
+      } else {
+        state.masteredIds.add(p.id);
+        showToast(`已打卡掌握：第 ${String(p.id).padStart(2, "0")} 式 · ${p.name}`);
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("btnToggleFocus").addEventListener("click", () => {
+      const p = getActivePosture();
+      if (state.focusIds.has(p.id)) {
+        state.focusIds.delete(p.id);
+        showToast(`已移出重点攻克：${p.name}`);
+      } else {
+        state.focusIds.add(p.id);
+        showToast(`已加入重点攻克：${p.name}`);
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("personalNote").addEventListener("input", (e) => {
+      state.notes[state.activeId] = e.target.value;
+      saveState();
+      document.getElementById("noteStatus").textContent = "已自动保存到本地";
+    });
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.segFilter = btn.getAttribute("data-seg");
+        renderSidebar();
+      });
+    });
+
+    document.getElementById("btnFilterFocus").addEventListener("click", () => {
+      state.onlyFocus = !state.onlyFocus;
+      renderSidebar();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderSidebar();
+    });
+
+    document.getElementById("btnCopyTimestamps").addEventListener("click", () => {
+      const lines = POSTURES.map((p) => {
+        const { start, end } = getEffectiveRange(p);
+        return `${String(p.id).padStart(2, "0")} ${p.name}  ${formatTime(start)}–${formatTime(end)}  https://www.youtube.com/watch?v=${VIDEO_ID}&t=${start}s`;
+      });
+      const text = `太乙游龙拳（陈茗芝版）60式精准时间轴：\n` + lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("已复制全部 60 式时间轴与直达链接"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制全部 60 式时间轴与直达链接");
+      } catch (err) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") {
+        const prevId = state.activeId > 1 ? state.activeId - 1 : 60;
+        selectPosture(prevId, true);
+      } else if (e.key === "ArrowRight") {
+        const nextId = state.activeId < 60 ? state.activeId + 1 : 1;
+        selectPosture(nextId, true);
+      } else if (e.key === "r" || e.key === "R") {
+        seekToActivePosture(true);
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
